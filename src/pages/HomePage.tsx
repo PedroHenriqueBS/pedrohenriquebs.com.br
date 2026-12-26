@@ -8,6 +8,7 @@ import { Now } from '../components/sections/Now'
 import { ProjectCard } from '../components/sections/ProjectCard'
 import { Skills } from '../components/sections/Skills'
 import { Support } from '../components/sections/Support'
+import { TransactionDemo } from '../components/sections/TransactionDemo'
 import { experiences } from '../data/experience'
 import { projects } from '../data/projects'
 import { usePageTitle } from '../hooks/usePageTitle'
@@ -33,6 +34,7 @@ export function HomePage() {
             ))}
         </RuledGrid>
       </Section>
+      <TransactionDemo />
       <Now />
       <Section
         id="experiencia"

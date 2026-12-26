@@ -1,44 +1,45 @@
-import type { Localized } from '../i18n'
+import {
+  siAngular,
+  siCss,
+  siDocker,
+  siGit,
+  siHtml5,
+  siJavascript,
+  siMysql,
+  siNestjs,
+  siNextdotjs,
+  siNodedotjs,
+  siPostgresql,
+  siPrisma,
+  siReact,
+  siSequelize,
+  siTailwindcss,
+  siTypescript,
+  siVuedotjs,
+} from 'simple-icons'
 
-export interface SkillGroup {
-  tag: string
-  title: Localized
-  items: readonly Localized[]
+export interface Skill {
+  name: string
+  /** SVG path on a 24×24 grid. */
+  icon: string
 }
 
-const same = (text: string): Localized => ({ pt: text, en: text })
-
-export const skillGroups: readonly SkillGroup[] = [
-  {
-    tag: '~/frontend',
-    title: same('Frontend'),
-    items: [
-      same('React'),
-      same('Next.js'),
-      same('Vue.js'),
-      same('Angular'),
-      same('TypeScript'),
-      same('JavaScript'),
-      same('TailwindCSS'),
-      same('HTML5'),
-      same('CSS3'),
-    ],
-  },
-  {
-    tag: '~/backend',
-    title: same('Backend'),
-    items: [
-      same('Node.js'),
-      same('NestJS'),
-      same('Prisma'),
-      same('Sequelize'),
-      same('REST API'),
-      { pt: 'Testes unitários', en: 'Unit testing' },
-    ],
-  },
-  {
-    tag: '~/data-devops',
-    title: { pt: 'Dados & DevOps', en: 'Data & DevOps' },
-    items: [same('PostgreSQL'), same('MySQL'), same('Docker'), same('Git')],
-  },
+export const skills: readonly Skill[] = [
+  { name: 'React', icon: siReact.path },
+  { name: 'Next.js', icon: siNextdotjs.path },
+  { name: 'Vue.js', icon: siVuedotjs.path },
+  { name: 'Angular', icon: siAngular.path },
+  { name: 'TypeScript', icon: siTypescript.path },
+  { name: 'JavaScript', icon: siJavascript.path },
+  { name: 'Tailwind CSS', icon: siTailwindcss.path },
+  { name: 'HTML5', icon: siHtml5.path },
+  { name: 'CSS3', icon: siCss.path },
+  { name: 'Node.js', icon: siNodedotjs.path },
+  { name: 'NestJS', icon: siNestjs.path },
+  { name: 'Prisma', icon: siPrisma.path },
+  { name: 'Sequelize', icon: siSequelize.path },
+  { name: 'PostgreSQL', icon: siPostgresql.path },
+  { name: 'MySQL', icon: siMysql.path },
+  { name: 'Docker', icon: siDocker.path },
+  { name: 'Git', icon: siGit.path },
 ]

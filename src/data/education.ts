@@ -11,7 +11,7 @@ export const education: readonly Education[] = [
   {
     course: { pt: 'Bacharelado em Engenharia de Software', en: 'B.Sc. in Software Engineering' },
     school: 'UNINTER',
-    period: '2026 — 2030',
+    period: '2026 – 2030',
     completed: false,
   },
   {
@@ -20,13 +20,13 @@ export const education: readonly Education[] = [
       en: 'Systems Analysis and Development',
     },
     school: 'UniDomBosco',
-    period: '2022 — 2024',
+    period: '2022 – 2024',
     completed: true,
   },
   {
     course: { pt: 'Técnico em Informática', en: 'IT Technical Degree' },
     school: 'Senac RS',
-    period: '2016 — 2018',
+    period: '2016 – 2018',
     completed: true,
   },
 ]

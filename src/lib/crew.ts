@@ -4,6 +4,9 @@ export const TYPE_EVENT = 'crew:type'
 /** Attribute on <html> that hides the blocks still waiting to be built. */
 const BUILDING_FLAG = 'crewBuilding'
 
+/** Attribute on <html> that sends the cursors away, whatever the mouse does. */
+const OFF_FLAG = 'crewOff'
+
 const HEADER_HEIGHT = 48
 const REST_AFTER_MS = 1500
 const SCAN_EVERY_MS = 120
@@ -25,6 +28,12 @@ const CUP = [
   '.#######...',
   '..#####....',
 ]
+
+/** Sends the cursors away until the returned function is called. */
+export function dismissCrew(): () => void {
+  document.documentElement.dataset[OFF_FLAG] = ''
+  return () => delete document.documentElement.dataset[OFF_FLAG]
+}
 
 export interface CrewProgress {
   phase: 'building' | 'waiting' | 'done'
@@ -49,6 +58,7 @@ interface Job {
 interface Worker {
   cursor: HTMLElement
   arrow: SVGElement
+  label: HTMLElement
   selection: HTMLElement
   size: HTMLElement
   color: string
@@ -96,6 +106,7 @@ export class Crew {
     this.workers = [...layer.querySelectorAll<HTMLElement>('[data-crew-member]')].map((member, index) => ({
       cursor: member.querySelector<HTMLElement>('[data-crew-cursor]')!,
       arrow: member.querySelector<SVGElement>('svg')!,
+      label: member.querySelector<HTMLElement>('[data-crew-label]')!,
       selection: member.querySelector<HTMLElement>('[data-crew-selection]')!,
       size: member.querySelector<HTMLElement>('[data-crew-size]')!,
       color: member.dataset.crewMember!,
@@ -154,10 +165,16 @@ export class Crew {
 
   private readonly handlePointer = (event: PointerEvent): void => {
     if (event.pointerType !== 'mouse') return
+    if (OFF_FLAG in document.documentElement.dataset) {
+      if (this.pointer) this.handleLeave()
+      return
+    }
+    // The browser also reports a still mouse when the page moves under it.
+    if (this.pointer?.x === event.clientX && this.pointer.y === event.clientY) return
     this.pointer = { x: event.clientX, y: event.clientY }
     this.movedAt = performance.now()
     // Step aside where the cursors would cover what the visitor is using.
-    const busyArea = event.target instanceof Element && event.target.closest('header, input, dialog')
+    const busyArea = event.target instanceof Element && event.target.closest('header, input, dialog, [data-crew-quiet]')
     this.layer.toggleAttribute('data-crew-away', Boolean(busyArea) && !this.building)
     this.dissolveCup()
     this.wake()
@@ -193,6 +210,7 @@ export class Crew {
       const visible = target !== null && !this.cup
       worker.cursor.style.opacity = visible ? '1' : '0'
       this.aim(worker, !worker.job && !working)
+      this.placeLabel(worker, index)
     })
 
     // Sleep once nothing is left to animate; any event wakes the loop up.
@@ -289,14 +307,28 @@ export class Crew {
     worker.selection.style.opacity = '0'
   }
 
+  /** Names of cursors circling the mouse open outwards, so none lands on top of it. */
+  private placeLabel(worker: Worker, index: number): void {
+    const circling = !worker.job && this.pointer !== null
+    const angle = this.slotAngle(index)
+    const x = circling && Math.cos(angle) < 0 ? 'calc(-100% - 10px)' : '12px'
+    const y = circling && Math.sin(angle) < 0 ? 'calc(-100% - 10px)' : '14px'
+    worker.label.style.translate = `${x} ${y}`
+  }
+
+  /** Place of a cursor in the circle around the mouse, one per quadrant. */
+  private slotAngle(index: number): number {
+    return (index / this.workers.length) * Math.PI * 2 + 0.6
+  }
+
   /** Free cursors circle the mouse; without one they leave the scene. */
   private follow(index: number, working: boolean): Point | null {
     if (!this.hasMouse || !this.pointer) return working ? this.workers[index].position : null
-    const angle = (index / this.workers.length) * Math.PI * 2 + 0.6
-    const radius = index % 2 === 0 ? 46 : 66
+    const angle = this.slotAngle(index)
+    const radius = index % 2 === 0 ? 26 : 32
     return {
       x: this.pointer.x + Math.cos(angle) * radius,
-      y: this.pointer.y + Math.sin(angle) * radius * 0.8,
+      y: this.pointer.y + Math.sin(angle) * radius,
     }
   }
 
@@ -331,8 +363,10 @@ export class Crew {
     if (!this.pointer) return
     const width = CUP[0].length * CUP_CELL
     const height = CUP.length * CUP_CELL
-    const left = Math.round(Math.min(this.pointer.x + 18, window.innerWidth - width - 8))
-    const top = Math.round(Math.min(this.pointer.y + 20, window.innerHeight - height - 8))
+    const { x: mouseX, y: mouseY } = this.pointer
+    // Beside the mouse, on whichever side has room for it.
+    const left = Math.round(mouseX + 26 + width > window.innerWidth ? mouseX - 12 - width : mouseX + 18)
+    const top = Math.round(mouseY + 28 + height > window.innerHeight ? mouseY - 12 - height : mouseY + 20)
 
     this.cup = []
     CUP.forEach((line, row) => {

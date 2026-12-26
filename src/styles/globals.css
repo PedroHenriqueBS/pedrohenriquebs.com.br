@@ -130,6 +130,7 @@
   transition: opacity 200ms;
 }
 
+[data-crew-off] .crew-layer,
 .crew-layer[data-crew-away] {
   opacity: 0;
 }
@@ -142,6 +143,11 @@
   opacity: 0;
   transition: opacity 200ms;
   will-change: transform;
+}
+
+.crew-label {
+  translate: 12px 14px;
+  transition: translate 250ms;
 }
 
 .crew-selection {

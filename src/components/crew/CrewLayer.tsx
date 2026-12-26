@@ -75,7 +75,8 @@ function Member({ member: { name, color, ink } }: { member: CrewMember }) {
           <path d="M2 2 16 7.5 9.7 9.7 7.5 16Z" fill={color} stroke="var(--bg)" strokeLinejoin="round" />
         </svg>
         <span
-          className="absolute top-3.5 left-3 rounded-full px-2 text-[10px] leading-4 font-medium whitespace-nowrap"
+          data-crew-label=""
+          className="crew-label absolute top-0 left-0 rounded-full px-2 text-[10px] leading-4 font-medium whitespace-nowrap"
           style={{ background: color, color: ink }}
         >
           {name}

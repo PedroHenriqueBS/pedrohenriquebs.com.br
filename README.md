@@ -1,6 +1,6 @@
 # pedrohenriquebs.com.br
 
-Portfólio pessoal de **Pedro Henrique** — desenvolvedor Full Stack.
+Portfólio pessoal de **Pedro Henrique** — engenheiro de software.
 
 Site bilíngue (PT/EN) com tema claro e escuro, páginas de projeto, menu de comandos (<kbd>Ctrl</kbd> <kbd>K</kbd>), gráfico de contribuições do GitHub e uma seção de apoio por **PIX ou cartão** (Stripe). O banner mostra o Morro Itacolomi e o Rio Gravataí em dither, com o sol e a lua na posição da hora atual.
 

@@ -11,7 +11,7 @@ import { ResumeButton } from '../ui/ResumeButton'
 import { Contributions } from './Contributions'
 
 export function Hero() {
-  const { t } = useLanguage()
+  const { t, resolve } = useLanguage()
   return (
     <>
       <Column className="p-3">
@@ -35,7 +35,7 @@ export function Hero() {
             <BuildText>{profile.name}</BuildText>
           </h1>
           <p className="text-sm text-muted">
-            <BuildText>{profile.role}</BuildText>
+            <BuildText>{resolve(profile.role)}</BuildText>
           </p>
         </div>
       </Column>

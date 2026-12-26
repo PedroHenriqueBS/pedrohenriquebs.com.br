@@ -101,14 +101,14 @@ export function createResume(lang: Language): jsPDF {
 
   const { labels } = resume
   pdf.setProperties({
-    title: `${profile.fullName} - ${resolve(resume.headline)}`,
+    title: `${profile.fullName} - ${resolve(profile.role)}`,
     author: profile.fullName,
-    subject: resolve(resume.headline),
+    subject: resolve(profile.role),
   })
   pdf.setLanguage(lang === 'pt' ? 'pt-BR' : 'en-US')
 
   paragraph(profile.fullName, { size: 20, bold: true })
-  paragraph(resolve(resume.headline), { size: 12, color: ACCENT })
+  paragraph(resolve(profile.role), { size: 12, color: ACCENT })
   y += 1
   contactLine([
     { text: profile.location },

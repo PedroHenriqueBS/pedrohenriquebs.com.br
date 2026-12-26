@@ -15,7 +15,7 @@ export interface Experience {
 
 export const experiences: readonly Experience[] = [
   {
-    role: { pt: 'Desenvolvedor de Software Júnior', en: 'Junior Software Developer' },
+    role: { pt: 'Engenheiro de Software', en: 'Software Engineer' },
     company: 'Hortti',
     logo: horttiLogo,
     period: { pt: 'nov 2025 – presente', en: 'Nov 2025 – present' },

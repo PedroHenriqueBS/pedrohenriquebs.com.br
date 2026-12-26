@@ -2,7 +2,7 @@ export const profile = {
   name: 'Pedro Henrique',
   /** Used on the résumé. */
   fullName: 'Pedro Henrique Biscardi Santos',
-  role: 'Full Stack Developer',
+  role: { pt: 'Engenheiro de Software', en: 'Software Engineer' },
   githubUsername: 'PedroHenriqueBS',
   location: 'Gravataí, RS',
   phone: '+55 51 99842-1305',

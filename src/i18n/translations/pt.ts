@@ -23,8 +23,8 @@ export const pt = {
   },
   hero: {
     bio: [
-      'Construo produtos web de ponta a ponta com React, TypeScript, NestJS e PostgreSQL, da modelagem do banco à interface.',
-      'Hoje trabalho na Hortti, a infraestrutura digital das Ceasas, que conecta as centrais de abastecimento do Brasil em um só lugar.',
+      'Na Hortti, ajudo a desenvolver a plataforma que conecta produtores, comerciantes e compradores das Ceasas.',
+      'Participo de todas as etapas, da organização dos dados à tela que a pessoa usa.',
     ],
     whatsapp: 'Chamar no WhatsApp',
     email: 'Enviar email',
@@ -74,7 +74,7 @@ export const pt = {
     hurry: 'A compra está em andamento. Derrube o servidor antes de ela terminar.',
     outcomes: {
       done: 'Compra concluída: saldo, ações e histórico mudaram juntos.',
-      rolledBack: 'O servidor caiu e o PostgreSQL desfez tudo. O saldo continua inteiro.',
+      rolledBack: 'O servidor caiu e o banco desfez tudo. O saldo continua inteiro.',
       nothingSaved: 'O servidor caiu antes de gravar qualquer coisa. Tente derrubar um pouco depois.',
       moneyLost: 'O dinheiro saiu da conta e as ações nunca chegaram.',
       historyLost: 'O dinheiro saiu e as ações chegaram, mas a compra não está no histórico.',
@@ -106,7 +106,7 @@ export const pt = {
     title: 'Sobre mim',
     paragraphs: [
       'Minha trajetória em tecnologia começou na infraestrutura de TI, com suporte, redes e configuração de ambientes, e evoluiu para o desenvolvimento de software. Nesse caminho, construí websites responsivos e interfaces otimizadas para diferentes dispositivos.',
-      'Hoje sou Desenvolvedor de Software na Hortti, uma plataforma que digitaliza o comércio de hortifrúti e aproxima produtores, comerciantes e compradores das Ceasas. Lá desenvolvo funcionalidades completas, com testes de unidade e boas práticas de arquitetura.',
+      'Hoje sou Engenheiro de Software na Hortti, uma plataforma que digitaliza o comércio de hortifrúti e aproxima produtores, comerciantes e compradores das Ceasas. Lá desenvolvo funcionalidades completas, com testes e boas práticas de arquitetura.',
       'Quero seguir crescendo resolvendo problemas de verdade, e estou sempre aberto a desafios, boas conversas e oportunidades de aprendizado.',
     ],
   },

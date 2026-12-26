@@ -22,17 +22,17 @@ export const experiences: readonly Experience[] = [
     place: 'Porto Alegre, RS',
     current: true,
     description: {
-      pt: 'Desenvolvimento full stack de plataforma web com React, TypeScript, NestJS e PostgreSQL, incluindo testes de unidade e boas práticas de arquitetura.',
-      en: 'Full stack development of a web platform with React, TypeScript, NestJS and PostgreSQL, including unit testing and architecture best practices.',
+      pt: 'Desenvolvimento de ponta a ponta de uma plataforma que conecta produtores, comerciantes e compradores das Ceasas, da modelagem dos dados à interface, com testes e boas práticas de arquitetura.',
+      en: 'End-to-end development of a platform that connects growers, merchants and buyers at the Ceasas, from data modeling to the interface, with testing and architecture best practices.',
     },
     achievements: [
       {
-        pt: 'Desenvolvo funcionalidades de ponta a ponta, da modelagem do banco em PostgreSQL à interface em React e TypeScript.',
-        en: 'Build features end to end, from PostgreSQL database modeling to the interface in React and TypeScript.',
+        pt: 'Desenvolvo funcionalidades de ponta a ponta, da modelagem dos dados à interface.',
+        en: 'Build features end to end, from data modeling to the interface.',
       },
       {
-        pt: 'Trabalho no back-end com NestJS em uma plataforma que conecta produtores, comerciantes e compradores das Ceasas.',
-        en: 'Work on the NestJS back end of a platform that connects growers, merchants and buyers at the Ceasas.',
+        pt: 'Trabalho em uma plataforma que conecta produtores, comerciantes e compradores das Ceasas.',
+        en: 'Work on a platform that connects growers, merchants and buyers at the Ceasas.',
       },
       {
         pt: 'Escrevo testes de unidade e aplico boas práticas de arquitetura.',

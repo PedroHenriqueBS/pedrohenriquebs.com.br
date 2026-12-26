@@ -26,7 +26,6 @@ const SOURCE_URL =
 
 const MODES: readonly Mode[] = ['safe', 'unsafe']
 const PLACES = ['browser', 'server', 'database'] as const
-const STACK = { browser: 'React', server: 'NestJS', database: 'PostgreSQL' }
 const POSITION = { browser: 'left-0', server: 'left-1/2', database: 'left-full' }
 
 const TAG_STYLE: Record<WriteState, string> = {
@@ -56,8 +55,8 @@ function Track({ purchase }: { purchase: Purchase }) {
                 }`}
               />
               <span className="absolute top-3.5 -translate-x-1/2 text-center text-xs whitespace-nowrap">
-                <span className={`block font-medium ${down ? 'text-danger' : 'text-ink'}`}>{STACK[name]}</span>
-                <span className="text-faint">{down ? t.transaction.down : t.transaction.places[name]}</span>
+                <span className={`block font-medium ${down ? 'text-danger' : 'text-ink'}`}>{t.transaction.places[name]}</span>
+                {down && <span className="text-faint">{t.transaction.down}</span>}
               </span>
             </div>
           )

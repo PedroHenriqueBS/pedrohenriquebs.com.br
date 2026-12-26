@@ -25,8 +25,8 @@ export const en: Translation = {
   },
   hero: {
     bio: [
-      'I build web products end to end with React, TypeScript, NestJS and PostgreSQL, from database modeling to the interface.',
-      "Today I work at Hortti, the digital infrastructure for Brazil's food supply centers (Ceasas), connecting them in a single place.",
+      "At Hortti, I help develop the platform that connects growers, merchants and buyers at Brazil's food supply centers (Ceasas).",
+      'I take part in every stage, from organizing the data to the screen people use.',
     ],
     whatsapp: 'Message me on WhatsApp',
     email: 'Send email',
@@ -76,7 +76,7 @@ export const en: Translation = {
     hurry: 'The purchase is under way. Crash the server before it finishes.',
     outcomes: {
       done: 'Purchase complete: balance, shares and record changed together.',
-      rolledBack: 'The server went down and PostgreSQL undid everything. The balance is intact.',
+      rolledBack: 'The server went down and the database undid everything. The balance is intact.',
       nothingSaved: 'The server went down before saving anything. Try crashing it a little later.',
       moneyLost: 'The money left the account and the shares never arrived.',
       historyLost: "The money left and the shares arrived, but the purchase isn't on record.",
@@ -108,7 +108,7 @@ export const en: Translation = {
     title: 'About me',
     paragraphs: [
       'My journey in tech started in IT infrastructure, with support, networking and environment setup, and evolved into software development. Along the way I built responsive websites and interfaces optimized for different devices.',
-      "Today I'm a Software Developer at Hortti, a platform that digitizes the fresh-produce trade and brings growers, merchants and buyers at the Ceasas closer together. There I build complete features, with unit testing and architecture best practices.",
+      "Today I'm a Software Engineer at Hortti, a platform that digitizes the fresh-produce trade and brings growers, merchants and buyers at the Ceasas closer together. There I build complete features, with testing and architecture best practices.",
       'I want to keep growing by solving real problems, and I am always open to challenges, good conversations and learning opportunities.',
     ],
   },

@@ -1,16 +1,23 @@
 import { profile } from '../../data/profile'
+import { useCopyEmail } from '../../hooks/useCopyEmail'
+import { useLanguage } from '../../i18n'
 import { lake } from '../../lib/scenes'
 import { DitherCanvas } from '../scene/DitherCanvas'
-import { GitHubIcon, LinkedInIcon, MailIcon } from '../ui/icons'
+import { CheckIcon, GitHubIcon, LinkedInIcon, MailIcon } from '../ui/icons'
 import { Column, Rule } from './Frame'
 
 const links = [
   { label: 'GitHub', href: profile.links.github, icon: GitHubIcon },
   { label: 'LinkedIn', href: profile.links.linkedin, icon: LinkedInIcon },
-  { label: 'Email', href: `mailto:${profile.email}`, icon: MailIcon },
 ]
 
+const ICON_LINK = 'rounded-md p-2 text-faint transition-colors hover:text-ink'
+
 export function Footer() {
+  const { t } = useLanguage()
+  const { copied, copy } = useCopyEmail()
+  const emailLabel = copied ? t.menu.emailCopied : 'Email'
+
   return (
     <footer>
       <Column className="p-3">
@@ -31,12 +38,22 @@ export function Footer() {
               href={href}
               aria-label={label}
               title={label}
-              {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
-              className="rounded-md p-2 text-faint transition-colors hover:text-ink"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={ICON_LINK}
             >
               <Icon />
             </a>
           ))}
+          <a
+            href={`mailto:${profile.email}`}
+            aria-label={emailLabel}
+            title={emailLabel}
+            onClick={() => void copy()}
+            className={ICON_LINK}
+          >
+            {copied ? <CheckIcon /> : <MailIcon />}
+          </a>
         </div>
       </Column>
     </footer>

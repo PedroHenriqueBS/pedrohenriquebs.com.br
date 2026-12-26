@@ -5,7 +5,8 @@ import { Build, BuildText } from '../crew/Build'
 import { Column, Rule } from '../layout/Frame'
 import { GravataiScene } from '../scene/GravataiScene'
 import { ButtonLink } from '../ui/Button'
-import { GitHubIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from '../ui/icons'
+import { EmailButton } from '../ui/EmailButton'
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from '../ui/icons'
 import { ResumeButton } from '../ui/ResumeButton'
 import { Contributions } from './Contributions'
 
@@ -53,10 +54,7 @@ export function Hero() {
             {t.hero.whatsapp}
           </ButtonLink>
           <ResumeButton />
-          <ButtonLink href={`mailto:${profile.email}`} variant="secondary">
-            <MailIcon />
-            {t.hero.email}
-          </ButtonLink>
+          <EmailButton />
           <ButtonLink href={profile.links.github} variant="secondary" aria-label="GitHub" title="GitHub" className="w-9 px-0!">
             <GitHubIcon />
           </ButtonLink>

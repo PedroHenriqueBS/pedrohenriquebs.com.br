@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { profile, whatsappUrl } from '../../data/profile'
 import { projects } from '../../data/projects'
+import { useCopyEmail } from '../../hooks/useCopyEmail'
 import type { CrewPreference } from '../../hooks/useCrewPreference'
 import { useResumeDownload } from '../../hooks/useResumeDownload'
 import { useLanguage } from '../../i18n'
@@ -82,15 +83,10 @@ function CommandList({ onClose, crew }: Omit<CommandMenuProps, 'open'>) {
   const listRef = useRef<HTMLDivElement>(null)
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
-  const [copied, setCopied] = useState(false)
+  const { copied, copy } = useCopyEmail()
 
   const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email)
-      setCopied(true)
-    } catch {
-      window.location.assign(`mailto:${profile.email}`)
-    }
+    if (!(await copy())) window.location.assign(`mailto:${profile.email}`)
   }
 
   const groups: { title: string; commands: Command[] }[] = [

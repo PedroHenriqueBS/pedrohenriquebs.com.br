@@ -1,20 +1,24 @@
-import type { ButtonHTMLAttributes } from 'react'
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react'
+import { buttonStyles, type ButtonVariant } from './buttonStyles'
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'outline'
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant }
+
+export function Button({ variant, className = '', type = 'button', ...rest }: ButtonProps) {
+  return <button type={type} className={`${buttonStyles(variant)} ${className}`} {...rest} />
 }
 
-const variants = {
-  primary:
-    'bg-accent text-bg font-semibold shadow-[0_0_24px_--alpha(var(--color-accent)/25%)] hover:-translate-y-0.5 hover:shadow-[0_0_38px_--alpha(var(--color-accent)/45%)]',
-  outline:
-    'border border-accent/35 text-ink font-medium hover:border-accent hover:bg-accent/10',
-} as const
+type ButtonLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+  href: string
+  variant?: ButtonVariant
+}
 
-export function Button({ variant = 'primary', className = '', ...rest }: ButtonProps) {
+/** Link to another site or app; web addresses open in a new tab. */
+export function ButtonLink({ variant, className = '', ...rest }: ButtonLinkProps) {
+  const external = rest.href.startsWith('http')
   return (
-    <button
-      className={`cursor-pointer rounded-lg px-6 py-3 text-[15px] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 ${variants[variant]} ${className}`}
+    <a
+      {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+      className={`${buttonStyles(variant)} ${className}`}
       {...rest}
     />
   )

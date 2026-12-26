@@ -1,12 +1,41 @@
-import { useLanguage } from '../../i18n'
 import { profile } from '../../data/profile'
+import { lake } from '../../lib/scenes'
+import { DitherCanvas } from '../scene/DitherCanvas'
+import { GitHubIcon, LinkedInIcon, MailIcon } from '../ui/icons'
+import { Column, Rule } from './Frame'
+
+const links = [
+  { label: 'GitHub', href: profile.links.github, icon: GitHubIcon },
+  { label: 'LinkedIn', href: profile.links.linkedin, icon: LinkedInIcon },
+  { label: 'Email', href: `mailto:${profile.email}`, icon: MailIcon },
+]
 
 export function Footer() {
-  const { t } = useLanguage()
   return (
-    <footer className="relative z-1 border-t border-accent/10 px-6 py-7 text-center font-mono text-[12.5px] text-faint">
-      <span className="text-accent">&lt;/&gt;</span> © {new Date().getFullYear()} {profile.name} —{' '}
-      {t.footer}
+    <footer>
+      <Column className="p-3">
+        <DitherCanvas scene={lake} animated className="h-28 text-accent" />
+      </Column>
+      <Rule />
+      <Column className="flex items-center justify-between p-3">
+        <span className="text-xs text-faint">
+          © {new Date().getFullYear()} {profile.name}
+        </span>
+        <div className="-mr-2 flex">
+          {links.map(({ label, href, icon: Icon }) => (
+            <a
+              key={label}
+              href={href}
+              aria-label={label}
+              title={label}
+              {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
+              className="rounded-md p-2 text-faint transition-colors hover:text-ink"
+            >
+              <Icon />
+            </a>
+          ))}
+        </div>
+      </Column>
     </footer>
   )
 }

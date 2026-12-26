@@ -6,10 +6,9 @@
     "types": ["node"],
     "skipLibCheck": true,
 
-    /* Bundler mode — Vercel bundles the functions, so extensionless relative
-       imports are resolved like the rest of the project. */
-    "module": "esnext",
-    "moduleResolution": "bundler",
+    /* Vercel runs each function as a plain Node ES module, without bundling:
+       relative imports need the ".js" extension or the function crashes. */
+    "module": "nodenext",
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,

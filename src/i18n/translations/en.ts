@@ -45,6 +45,18 @@ export const en: Translation = {
     unavailable: "The contribution graph didn't load.",
     seeOnGitHub: 'View on GitHub',
   },
+  game: {
+    open: 'Break it all',
+    label: 'Game of breaking the contribution blocks. Arrows move the paddle, space launches the ball, Esc exits.',
+    remaining: 'contributions standing',
+    lives: (count) => `Lives: ${count}`,
+    howTo: 'Move the paddle with your mouse, finger or arrow keys.',
+    launch: 'Launch the ball',
+    won: 'You broke the whole year!',
+    lost: 'The contributions held out.',
+    again: 'Play again',
+    exit: 'Exit game',
+  },
   projects: {
     title: 'Projects',
     count: (count) => `${count} projects`,

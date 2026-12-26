@@ -43,6 +43,18 @@ export const pt = {
     unavailable: 'O gráfico de contribuições não carregou.',
     seeOnGitHub: 'Ver no GitHub',
   },
+  game: {
+    open: 'Quebrar tudo',
+    label: 'Jogo de quebrar os blocos de contribuições. Setas movem a raquete, espaço lança a bola, Esc sai.',
+    remaining: 'contribuições de pé',
+    lives: (count: number) => `Vidas: ${count}`,
+    howTo: 'Mova a raquete com o mouse, o dedo ou as setas.',
+    launch: 'Lançar a bola',
+    won: 'Você quebrou o ano inteiro!',
+    lost: 'As contribuições resistiram.',
+    again: 'Jogar de novo',
+    exit: 'Sair do jogo',
+  },
   projects: {
     title: 'Projetos',
     count: (count: number) => `${count} projetos`,

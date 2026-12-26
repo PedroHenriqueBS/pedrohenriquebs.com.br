@@ -1,15 +1,19 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { profile } from '../../data/profile'
 import { useContributions } from '../../hooks/useContributions'
 import { useGitHubProfile } from '../../hooks/useGitHubProfile'
 import { useLanguage } from '../../i18n'
 import { formatDay, longestStreak, type ContributionDay } from '../../lib/contributions'
+import { Button } from '../ui/Button'
 import { ArrowUpRightIcon } from '../ui/icons'
+import { ContributionsGame } from './ContributionsGame'
 
 const CELL = 9
 const STEP = 12
 const LABEL_HEIGHT = 16
 const WEEKS = 53
+/** Half a year keeps the bricks big enough on phones. */
+const PHONE_GAME_WEEKS = 26
 
 const LEVEL_FILL = [
   'var(--surface-hover)',
@@ -67,10 +71,19 @@ function Heatmap({ days, label }: { days: readonly ContributionDay[]; label: str
   )
 }
 
+/** The days to play with, always starting on a full week. */
+function gameDays(days: readonly ContributionDay[]): readonly ContributionDay[] {
+  if (window.innerWidth >= 640) return days
+  const thisWeek = days.length % 7 || 7
+  return days.slice(-((PHONE_GAME_WEEKS - 1) * 7 + thisWeek))
+}
+
 export function Contributions() {
   const { t } = useLanguage()
   const state = useContributions()
   const github = useGitHubProfile()
+  const [bricks, setBricks] = useState<readonly ContributionDay[] | null>(null)
+  const closeGame = useCallback(() => setBricks(null), [])
 
   const calendar = state.status === 'ready' ? state.calendar : null
   const total = calendar ? calendar.total.toLocaleString(t.locale) : '–'
@@ -86,7 +99,11 @@ export function Contributions() {
 
   return (
     <div className="rounded-xl border border-edge bg-surface p-4 sm:p-5">
-      {state.status === 'failed' ? (
+      {bricks ? (
+        <div className="pb-4">
+          <ContributionsGame days={bricks} levels={LEVEL_FILL} onExit={closeGame} />
+        </div>
+      ) : state.status === 'failed' ? (
         <p className="pb-4 text-sm text-muted">
           {t.github.unavailable}{' '}
           <a
@@ -121,12 +138,22 @@ export function Contributions() {
             </div>
           </div>
           <Heatmap days={calendar?.days ?? []} label={`${total} ${t.github.contributions}`} />
-          <div aria-hidden="true" className="flex items-center justify-end gap-1.5 pt-3 pb-4 text-[11px] text-faint">
-            {t.github.less}
-            {LEVEL_FILL.map((fill) => (
-              <span key={fill} className="size-2.5 rounded-[2px]" style={{ background: fill }} />
-            ))}
-            {t.github.more}
+          <div className="flex min-h-8 items-center justify-between gap-4 pt-3 pb-4">
+            <Button
+              variant="secondary"
+              disabled={!calendar}
+              onClick={() => calendar && setBricks(gameDays(calendar.days))}
+              className="h-8! px-3! text-xs!"
+            >
+              {t.game.open}
+            </Button>
+            <div aria-hidden="true" className="flex items-center gap-1.5 text-[11px] text-faint">
+              {t.github.less}
+              {LEVEL_FILL.map((fill) => (
+                <span key={fill} className="size-2.5 rounded-[2px]" style={{ background: fill }} />
+              ))}
+              {t.github.more}
+            </div>
           </div>
         </>
       )}

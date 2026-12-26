@@ -1,27 +1,56 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pedro Henrique — Full Stack Developer</title>
+    <title>Pedro Henrique · Full Stack Developer</title>
     <meta
       name="description"
-      content="Portfólio de Pedro Henrique, desenvolvedor Full Stack. React, TypeScript, Node.js, NestJS e PostgreSQL."
+      content="Portfólio de Pedro Henrique, desenvolvedor Full Stack em Gravataí, RS. React, TypeScript, Node.js, NestJS e PostgreSQL."
     />
-    <meta property="og:title" content="Pedro Henrique — Full Stack Developer" />
+    <meta property="og:title" content="Pedro Henrique · Full Stack Developer" />
     <meta
       property="og:description"
-      content="Portfólio de Pedro Henrique, desenvolvedor Full Stack. React, TypeScript, Node.js, NestJS e PostgreSQL."
+      content="Portfólio de Pedro Henrique, desenvolvedor Full Stack em Gravataí, RS. React, TypeScript, Node.js, NestJS e PostgreSQL."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://pedrohenrique.com" />
+    <meta property="og:url" content="https://www.pedrohenriquebs.com.br/" />
+    <meta property="og:image" content="https://www.pedrohenriquebs.com.br/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Pedro Henrique",
+        "jobTitle": "Full Stack Developer",
+        "url": "https://www.pedrohenriquebs.com.br/",
+        "worksFor": { "@type": "Organization", "name": "Hortti", "url": "https://institucional.hortti.com/" },
+        "sameAs": [
+          "https://github.com/PedroHenriqueBS",
+          "https://www.linkedin.com/in/pedro-henrique-23418b213/"
+        ]
+      }
+    </script>
+    <script>
+      // Runs before first paint so the page never flashes the wrong theme.
+      ;(function () {
+        var theme
+        try {
+          theme = localStorage.getItem('ph-portfolio-theme')
+        } catch (error) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        }
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useImperativeHandle, useRef, type Ref } from 'react'
 import { CELL, paint, type Scene } from '../../lib/dither'
 import { useTheme } from '../../theme'
 
@@ -6,18 +6,29 @@ const FRAME_MS = 1000 / 12
 /** Moment used for the still frame when motion is reduced. */
 const STILL_SECONDS = 2
 
+export interface DitherHandle {
+  /** Prints the scene right away, without waiting for the next frame. */
+  redraw: () => void
+}
+
 interface DitherCanvasProps {
+  ref?: Ref<DitherHandle>
   /** Must be referentially stable (module constant or memoized). */
   scene: Scene
   animated?: boolean
+  /** Called after each print. Must be stable, like the scene. */
+  onDraw?: () => void
   className?: string
 }
 
 /** Prints a scene as ordered-dither dots, inked with the element's text color. */
-export function DitherCanvas({ scene, animated = false, className = '' }: DitherCanvasProps) {
+export function DitherCanvas({ ref, scene, animated = false, onDraw, className = '' }: DitherCanvasProps) {
   const frameRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const redrawRef = useRef<(() => void) | null>(null)
   const { theme } = useTheme()
+
+  useImperativeHandle(ref, () => ({ redraw: () => redrawRef.current?.() }), [])
 
   useEffect(() => {
     const frame = frameRef.current
@@ -34,8 +45,12 @@ export function DitherCanvas({ scene, animated = false, className = '' }: Dither
 
     const draw = (seconds: number) => {
       const grid = { cols: canvas.width, rows: canvas.height }
-      if (grid.cols && grid.rows) paint(context, grid, scene(grid, seconds), [red, green, blue])
+      if (!grid.cols || !grid.rows) return
+      paint(context, grid, scene(grid, seconds), [red, green, blue])
+      onDraw?.()
     }
+    const redraw = () => draw(moving ? performance.now() / 1000 : STILL_SECONDS)
+    redrawRef.current = redraw
 
     const tick = (now: number) => {
       request = requestAnimationFrame(tick)
@@ -51,7 +66,7 @@ export function DitherCanvas({ scene, animated = false, className = '' }: Dither
       canvas.height = rows
       canvas.style.width = `${cols * CELL}px`
       canvas.style.height = `${rows * CELL}px`
-      draw(moving ? performance.now() / 1000 : STILL_SECONDS)
+      redraw()
     })
     resizeObserver.observe(frame)
 
@@ -63,11 +78,12 @@ export function DitherCanvas({ scene, animated = false, className = '' }: Dither
     if (moving) visibilityObserver.observe(frame)
 
     return () => {
+      redrawRef.current = null
       cancelAnimationFrame(request)
       resizeObserver.disconnect()
       visibilityObserver.disconnect()
     }
-  }, [scene, animated, theme])
+  }, [scene, animated, onDraw, theme])
 
   return (
     <div ref={frameRef} aria-hidden="true" className={`overflow-hidden ${className}`}>

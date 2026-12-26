@@ -16,6 +16,10 @@ export const pt = {
   },
   scene: {
     place: 'Gravataí, RS',
+    dragSun: 'Arraste o sol até ele se pôr',
+    dragMoon: 'Arraste a lua até amanhecer',
+    lowerSun: 'Pôr o sol e mudar para o tema escuro',
+    lowerMoon: 'Pôr a lua e mudar para o tema claro',
   },
   hero: {
     bio: [

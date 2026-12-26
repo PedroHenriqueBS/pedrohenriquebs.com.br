@@ -18,6 +18,10 @@ export const en: Translation = {
   },
   scene: {
     place: 'Gravataí, Brazil',
+    dragSun: 'Drag the sun until it sets',
+    dragMoon: 'Drag the moon until dawn',
+    lowerSun: 'Set the sun and switch to the dark theme',
+    lowerMoon: 'Set the moon and switch to the light theme',
   },
   hero: {
     bio: [

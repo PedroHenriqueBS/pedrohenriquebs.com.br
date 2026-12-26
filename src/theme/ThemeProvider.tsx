@@ -33,16 +33,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme = theme
   }, [theme])
 
-  const toggle = useCallback(() => {
-    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+  const change = useCallback((next: Theme) => {
+    if (document.documentElement.dataset.theme === next) return
     try {
       localStorage.setItem(STORAGE_KEY, next)
     } catch {
       // storage unavailable (private mode) — the theme still applies to this visit
     }
     withCurtain(() => setTheme(next))
-  }, [theme])
+  }, [])
 
-  const value = useMemo(() => ({ theme, toggle }), [theme, toggle])
+  const toggle = useCallback(() => change(theme === 'dark' ? 'light' : 'dark'), [change, theme])
+
+  const value = useMemo(() => ({ theme, toggle, change }), [theme, toggle, change])
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }

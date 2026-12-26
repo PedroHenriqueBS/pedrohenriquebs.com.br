@@ -2,6 +2,7 @@ import { Build } from '../components/crew/Build'
 import { RuledGrid, RuledList } from '../components/layout/Frame'
 import { Section } from '../components/layout/Section'
 import { Contact } from '../components/sections/Contact'
+import { Dawn } from '../components/sections/Dawn'
 import { ExperienceItem } from '../components/sections/ExperienceItem'
 import { Hero } from '../components/sections/Hero'
 import { Now } from '../components/sections/Now'
@@ -53,6 +54,7 @@ export function HomePage() {
       <Skills />
       <Support />
       <Contact />
+      <Dawn />
     </>
   )
 }

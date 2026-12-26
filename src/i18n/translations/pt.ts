@@ -148,6 +148,20 @@ export const pt = {
     whatsappMessage:
       'Olá, Pedro! Vi seu portfólio e gostei muito do seu trabalho. Queria saber mais — vamos conversar?',
   },
+  dawn: {
+    label: 'Da cruz ao túmulo vazio',
+    scene:
+      'Cena em 3D: três cruzes ao anoitecer, um túmulo fechado por uma pedra e, ao amanhecer, a pedra removida e a luz saindo do túmulo vazio.',
+    moments: [
+      { day: 'Sexta-feira', text: '“Está consumado.”', source: 'João 19:30, ARC' },
+      { day: 'Sábado', text: 'Silêncio.', source: '' },
+      {
+        day: 'Domingo',
+        text: '“Ele não está aqui, porque já ressuscitou, como tinha dito.”',
+        source: 'Mateus 28:6, ARC',
+      },
+    ],
+  },
   menu: {
     title: 'Menu de comandos',
     placeholder: 'Buscar páginas, projetos e ações',

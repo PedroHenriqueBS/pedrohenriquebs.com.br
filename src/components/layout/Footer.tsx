@@ -18,9 +18,12 @@ export function Footer() {
       </Column>
       <Rule />
       <Column className="flex items-center justify-between p-3">
-        <span className="text-xs text-faint">
+        <p className="text-xs text-faint">
           © {new Date().getFullYear()} {profile.name}
-        </span>
+          <span lang="la" className="block">
+            Soli Deo Gloria
+          </span>
+        </p>
         <div className="-mr-2 flex">
           {links.map(({ label, href, icon: Icon }) => (
             <a

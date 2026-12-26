@@ -149,6 +149,16 @@ export const en: Translation = {
     whatsappMessage:
       "Hi, Pedro! I came across your portfolio and really liked your work. I'd love to know more — can we talk?",
   },
+  dawn: {
+    label: 'From the cross to the empty tomb',
+    scene:
+      '3D scene: three crosses at nightfall, a tomb closed by a stone and, at dawn, the stone rolled away and light coming out of the empty tomb.',
+    moments: [
+      { day: 'Friday', text: '“It is finished.”', source: 'John 19:30, KJV' },
+      { day: 'Saturday', text: 'Silence.', source: '' },
+      { day: 'Sunday', text: '“He is not here: for he is risen, as he said.”', source: 'Matthew 28:6, KJV' },
+    ],
+  },
   menu: {
     title: 'Command menu',
     placeholder: 'Search pages, projects and actions',

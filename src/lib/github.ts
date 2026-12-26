@@ -9,16 +9,6 @@ export interface GitHubProfile {
   memberSince: number;
 }
 
-export interface LanguageShare {
-  name: string;
-  percent: number;
-}
-
-export interface GitHubStats {
-  totalStars: number;
-  languages: readonly LanguageShare[];
-}
-
 interface CacheEntry<T> {
   savedAt: number;
   data: T;
@@ -76,53 +66,4 @@ export async function fetchGitHubProfile(
   };
   writeCache(cacheKey, profile);
   return profile;
-}
-
-interface RepoSummary {
-  language: string | null;
-  stargazers_count: number;
-  fork: boolean;
-}
-
-/**
- * Aggregates stars and language usage across the user's own repositories —
- * replaces the github-readme-stats images, whose public instance is often
- * rate-limited.
- */
-export async function fetchGitHubStats(
-  username: string,
-  signal?: AbortSignal,
-): Promise<GitHubStats> {
-  const cacheKey = `stats:${username}`;
-  const cached = readCache<GitHubStats>(cacheKey);
-  if (cached) return cached;
-
-  const repos = await fetchJson<RepoSummary[]>(
-    `/users/${username}/repos?per_page=100`,
-    signal,
-  );
-  const ownRepos = repos.filter((repo) => !repo.fork);
-
-  const totalStars = ownRepos.reduce(
-    (sum, repo) => sum + repo.stargazers_count,
-    0,
-  );
-
-  const counts = new Map<string, number>();
-  for (const repo of ownRepos) {
-    if (!repo.language) continue;
-    counts.set(repo.language, (counts.get(repo.language) ?? 0) + 1);
-  }
-  const totalCounted = [...counts.values()].reduce((sum, n) => sum + n, 0);
-  const languages = [...counts.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5)
-    .map(([name, count]) => ({
-      name,
-      percent: Math.round((count / totalCounted) * 100),
-    }));
-
-  const stats: GitHubStats = { totalStars, languages };
-  writeCache(cacheKey, stats);
-  return stats;
 }

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { LanguageContext, type Language, type LanguageContextValue } from './context'
 import { pt, type Translation } from './translations/pt'
 import { en } from './translations/en'
@@ -19,6 +19,10 @@ function readStoredLanguage(): Language {
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Language>(readStoredLanguage)
 
+  useEffect(() => {
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
+  }, [lang])
+
   const toggle = useCallback(() => {
     setLang((current) => {
       const next: Language = current === 'pt' ? 'en' : 'pt'
@@ -27,7 +31,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       } catch {
         // storage unavailable (private mode) — language still toggles for the session
       }
-      document.documentElement.lang = next === 'pt' ? 'pt-BR' : 'en'
       return next
     })
   }, [])

@@ -6,6 +6,13 @@ Site bilíngue (PT/EN) com tema claro e escuro, páginas de projeto, menu de com
 
 Ao abrir a página inicial, cursores com nomes de modelos de IA montam os blocos conforme eles aparecem na tela e depois seguem o mouse. Dá para pular ou desligar pelo menu de comandos, e quem usa "reduzir movimento" não vê a animação.
 
+Quatro partes são interativas:
+
+- **Banner:** arraste o sol para trás do morro e o site anoitece. O rio faz ondas sob o mouse.
+- **Contribuições:** o gráfico do GitHub vira um quebra-blocos, com um tijolo por dia com commit.
+- **Quebre a transação:** simulação da compra de ações do FinDev, em que dá para derrubar o servidor no meio.
+- **Da cruz ao túmulo vazio:** cena em 3D no fim da página inicial, conduzida pela rolagem. É um shader próprio (`src/shaders/dawn.frag`), sem biblioteca 3D.
+
 Layout inspirado em [isaquebock.com](https://isaquebock.com), com código próprio.
 
 ## Stack
@@ -30,8 +37,9 @@ src/
   data/                 # Conteúdo do site (perfil, projetos, agora, experiência, formação, skills)
   hooks/                # useContributions, useCheckout, useGitHubProfile...
   i18n/                 # Contexto de idioma + dicionários PT/EN
-  lib/                  # Clients, motor de dither (dither.ts), cenas (scenes.ts), cursores (crew.ts) e currículo (resume.ts)
+  lib/                  # Clients, motor de dither (dither.ts), cenas (scenes.ts), céu do banner (sky.ts), cursores (crew.ts), jogo (breakout.ts), simulação (transactionDemo.ts), cena 3D (dawn.ts) e currículo (resume.ts)
   pages/                # Uma por rota: /, /projetos, /projetos/:slug, /experiencia
+  shaders/              # Cena 3D em GLSL
   styles/               # Tokens de cor dos dois temas e estilos globais
   theme/                # Contexto de tema claro/escuro
 ```

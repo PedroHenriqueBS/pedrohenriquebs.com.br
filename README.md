@@ -1,54 +1,70 @@
-# pedrohenrique.com
+# pedrohenriquebs.com.br
 
 Portfólio pessoal de **Pedro Henrique** — desenvolvedor Full Stack.
 
-Site com tema dark estilo terminal, bilíngue (PT/EN), com dados dinâmicos do GitHub e uma seção de apoio que recebe contribuições via **PIX** (AbacatePay).
+Site bilíngue (PT/EN) com tema claro e escuro, páginas de projeto, menu de comandos (<kbd>Ctrl</kbd> <kbd>K</kbd>), gráfico de contribuições do GitHub e uma seção de apoio por **PIX ou cartão** (Stripe). O banner mostra o Morro Itacolomi e o Rio Gravataí em dither, com o sol e a lua na posição da hora atual.
+
+Ao abrir a página inicial, cursores com nomes de modelos de IA montam os blocos conforme eles aparecem na tela e depois seguem o mouse. Dá para pular ou desligar pelo menu de comandos, e quem usa "reduzir movimento" não vê a animação.
+
+Layout inspirado em [isaquebock.com](https://isaquebock.com), com código próprio.
 
 ## Stack
 
 - **Frontend:** [React 19](https://react.dev) + [TypeScript](https://www.typescriptlang.org) + [Vite](https://vite.dev)
+- **Rotas:** [React Router](https://reactrouter.com)
 - **Estilos:** [Tailwind CSS v4](https://tailwindcss.com)
+- **Currículo:** PDF gerado no navegador com [jsPDF](https://github.com/parallax/jsPDF), em português ou inglês
 - **Backend:** [Vercel Serverless Functions](https://vercel.com/docs/functions) (`/api`)
-- **Pagamentos:** [AbacatePay](https://abacatepay.com) — QR Code PIX com valor customizado
-- **Dados dinâmicos:** [GitHub REST API](https://docs.github.com/rest) (repositórios e seguidores, com fallback estático)
+- **Pagamentos:** [Stripe Checkout](https://docs.stripe.com/payments/checkout) — PIX e cartão, na página do próprio Stripe
+- **Dados dinâmicos:** [GitHub REST API](https://docs.github.com/rest) (repositórios e seguidores, com fallback estático) e calendário público de contribuições via `/api/contributions`
 
 ## Estrutura
 
 ```
-api/                  # Serverless functions (Vercel)
-  _lib/abacatepay.ts  # Client HTTP do AbacatePay (a chave nunca chega ao browser)
-  donations.ts        # POST cria QR Code PIX · GET ?id= consulta o status
+api/                    # Serverless functions (Vercel)
+  _lib/contributions.ts # Lê o calendário público de contribuições do GitHub
+  checkout.ts           # POST cria a página de pagamento · GET ?id= diz se foi pago
+  contributions.ts      # GET com cache de 1 hora na borda
 src/
-  components/         # layout/ (navbar, footer...) · sections/ (uma por seção) · ui/ (peças reutilizáveis)
-  data/               # Conteúdo do site (perfil, skills, projetos, experiência, formação)
-  hooks/              # useTypewriter, useRevealOnScroll, useGitHubProfile, useDonation
-  i18n/               # Contexto de idioma + dicionários PT/EN
-  lib/                # Clients (GitHub, /api/donations) e utilitários de formatação
-  styles/             # Tokens de design (Tailwind @theme) e estilos globais
+  components/           # layout/ · crew/ (cursores) · scene/ (canvas em dither) · sections/ · ui/
+  data/                 # Conteúdo do site (perfil, projetos, agora, experiência, formação, skills)
+  hooks/                # useContributions, useCheckout, useGitHubProfile...
+  i18n/                 # Contexto de idioma + dicionários PT/EN
+  lib/                  # Clients, motor de dither (dither.ts), cenas (scenes.ts), cursores (crew.ts) e currículo (resume.ts)
+  pages/                # Uma por rota: /, /projetos, /projetos/:slug, /experiencia
+  styles/               # Tokens de cor dos dois temas e estilos globais
+  theme/                # Contexto de tema claro/escuro
 ```
+
+### Atualizando o conteúdo
+
+- **Novo projeto:** adicione um item em `src/data/projects.ts` (a página é criada sozinha) e a URL em `public/sitemap.xml`.
+- **Currículo:** resumo e competências ficam em `src/data/resume.ts`; os tópicos de cada cargo, no campo `achievements` de `src/data/experience.ts`. O resto vem dos dados do site.
+- **Seção "Agora":** edite `src/data/now.ts` e atualize o campo `updated`.
 
 ## Rodando localmente
 
 ```bash
 npm install
-npm run dev        # somente o frontend (a seção de apoio fica indisponível)
+cp .env.example .env.local   # opcional: só para testar o pagamento
+npm run dev                  # frontend + /api na mesma porta
 ```
 
-Para rodar **com as functions** (necessário para testar as doações):
+O `vite.config.ts` serve as functions de `/api` localmente, sem precisar da CLI da Vercel. Ao criar uma function nova, registre a rota ali.
 
-```bash
-cp .env.example .env.local   # e preencha ABACATEPAY_API_KEY com a chave de dev
-npx vercel dev               # sobe frontend + /api na mesma porta
-```
+### Testando o pagamento
 
-> Em modo dev do AbacatePay nenhum pagamento real é processado — dá para simular
-> a confirmação pelo endpoint `pixQrCode/simulate-payment` ou pelo painel.
+1. Em [dashboard.stripe.com](https://dashboard.stripe.com), no ambiente de teste, copie a chave secreta (`sk_test_...`) para o `.env.local`.
+2. Ative o **PIX** em **Settings → Payment methods**. Os métodos exibidos vêm dessa tela, não do código.
+3. Cartão de teste: `4242 4242 4242 4242`, com qualquer validade futura e CVC. No PIX, use o CPF `000.000.000-00` e o botão de simular.
+
+O texto do pagamento fala em gorjeta de propósito: o Stripe só aceita doações para causas beneficentes, e não no Brasil.
 
 ### Variáveis de ambiente
 
-| Variável             | Descrição                                             |
-| -------------------- | ----------------------------------------------------- |
-| `ABACATEPAY_API_KEY` | Chave secreta da API do AbacatePay (dev ou produção). |
+| Variável            | Descrição                                      |
+| ------------------- | ---------------------------------------------- |
+| `STRIPE_SECRET_KEY` | Chave secreta do Stripe (de teste ou produção). |
 
 ## Scripts
 
@@ -62,7 +78,7 @@ npx vercel dev               # sobe frontend + /api na mesma porta
 ## Deploy (Vercel)
 
 1. Importe o repositório em [vercel.com/new](https://vercel.com/new) — o preset **Vite** é detectado automaticamente e a pasta `api/` vira serverless functions.
-2. Em **Settings → Environment Variables**, adicione `ABACATEPAY_API_KEY` com a chave de **produção**.
-3. Aponte o domínio `pedrohenrique.com` em **Settings → Domains**.
+2. Em **Settings → Environment Variables**, adicione `STRIPE_SECRET_KEY` com a chave de **produção** (`sk_live_...`) em Production e a de teste em Preview.
+3. Aponte o domínio `pedrohenriquebs.com.br` em **Settings → Domains**.
 
 Sem a variável configurada o site funciona normalmente — apenas a seção de apoio responde como indisponível.

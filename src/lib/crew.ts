@@ -120,7 +120,7 @@ export class Crew {
 
     const { signal } = this.events
     window.addEventListener('pointermove', this.handlePointer, { passive: true, signal })
-    window.addEventListener('scroll', this.wake, { passive: true, signal })
+    window.addEventListener('scroll', this.lookUnderMouse, { passive: true, signal })
     window.addEventListener('resize', this.wake, { signal })
     document.documentElement.addEventListener('mouseleave', this.handleLeave, { signal })
     // Keyboard users never land on a block that is still hidden.
@@ -145,7 +145,7 @@ export class Crew {
     delete document.documentElement.dataset[BUILDING_FLAG]
     for (const worker of this.workers) this.release(worker)
     this.report('done')
-    this.wake()
+    this.lookUnderMouse()
   }
 
   destroy(): void {
@@ -171,13 +171,23 @@ export class Crew {
     }
     // The browser also reports a still mouse when the page moves under it.
     if (this.pointer?.x === event.clientX && this.pointer.y === event.clientY) return
-    this.pointer = { x: event.clientX, y: event.clientY }
     this.movedAt = performance.now()
-    // Step aside where the cursors would cover what the visitor is using.
-    const busyArea = event.target instanceof Element && event.target.closest('header, input, dialog, [data-crew-quiet]')
-    this.layer.toggleAttribute('data-crew-away', Boolean(busyArea) && !this.building)
+    this.stepAside(event.target)
+    this.pointer = { x: event.clientX, y: event.clientY }
     this.dissolveCup()
     this.wake()
+  }
+
+  /** For when what is under a still mouse may have changed. */
+  private readonly lookUnderMouse = (): void => {
+    if (this.pointer) this.stepAside(document.elementFromPoint(this.pointer.x, this.pointer.y))
+    this.wake()
+  }
+
+  /** Hides the cursors where they would cover what the visitor is using or looking at. */
+  private stepAside(under: EventTarget | null): void {
+    const busyArea = under instanceof Element && under.closest('header, input, dialog, [data-crew-quiet]')
+    this.layer.toggleAttribute('data-crew-away', Boolean(busyArea) && !this.building)
   }
 
   private readonly handleLeave = (): void => {

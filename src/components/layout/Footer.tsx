@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router'
 import { profile } from '../../data/profile'
 import { useCopyEmail } from '../../hooks/useCopyEmail'
 import { useLanguage } from '../../i18n'
@@ -15,15 +16,21 @@ const ICON_LINK = 'rounded-md p-2 text-faint transition-colors hover:text-ink'
 
 export function Footer() {
   const { t } = useLanguage()
+  const { pathname } = useLocation()
   const { copied, copy } = useCopyEmail()
   const emailLabel = copied ? t.menu.emailCopied : 'Email'
 
   return (
     <footer>
-      <Column className="p-3">
-        <DitherCanvas scene={lake} animated className="h-28 text-accent" />
-      </Column>
-      <Rule />
+      {/* The home page already ends with a scene of its own. */}
+      {pathname !== '/' && (
+        <>
+          <Column className="p-3">
+            <DitherCanvas scene={lake} animated className="h-28 text-accent" />
+          </Column>
+          <Rule />
+        </>
+      )}
       <Column className="flex items-center justify-between p-3">
         <p className="text-xs text-faint">
           © {new Date().getFullYear()} {profile.name}
